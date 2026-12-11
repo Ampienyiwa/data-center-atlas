@@ -131,6 +131,8 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
 .pn-eye{font:600 11px var(--m);text-transform:uppercase;letter-spacing:.08em;opacity:.75}.pn-title{font:800 22px/1.15 var(--f);letter-spacing:-.01em}.pn-sub{font-size:13px;opacity:.85;line-height:1.4}
 @media(max-width:640px){.pagenav{flex-direction:column-reverse;align-items:stretch}.pagenav .pn-next{margin-left:0;max-width:none}.pagenav .pn-prev{align-self:flex-start}}
 .chhead{margin:0 0 2px;font:800 22px/1.2 var(--f);letter-spacing:-.01em;text-wrap:balance}.chsub{margin:0 0 10px;font-size:14px;color:var(--muted);max-width:80ch}
+.fpwrap{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center}.fpnotes{margin:0;padding:0 0 0 16px;border-left:1px solid var(--line);list-style:none;display:grid;gap:8px}.fpnotes li{font-size:13px;line-height:1.45}
+@media(max-width:900px){.fpwrap{grid-template-columns:minmax(0,1fr)}.fpnotes{border-left:0;padding-left:0}}
 .how h2{font-size:21px;margin:0 0 8px}.how p,.how li{font-size:14.5px;line-height:1.6;max-width:84ch}.how ol,.how ul{margin:6px 0;padding-left:22px;display:grid;gap:6px}
 .how code{font:12.5px var(--m);background:var(--bg);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
 .how table{font-size:13.5px}.how .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -148,7 +150,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
  <header>
   <div class="eyebrow">Operating facilities &middot; Source: <a href="https://www.fractracker.org/data-centers/" target="_blank" rel="noopener">FracTracker Alliance</a></div>
   <h1>Where operating data centers are located</h1>
-  <p class="lede">Each dot is an operating data center tracked by FracTracker. Orange dots are sites where FracTracker reports community pushback; blue dots have none reported. Bigger dots are larger facilities, and a dashed outline means the exact location is less certain. Scroll or use the buttons to zoom, and click a dot for its details.</p>
+  <p class="lede">Each dot is an operating data center tracked by FracTracker. Orange dots are sites where FracTracker reports community pushback; blue dots have none reported. Bigger dots are larger facilities, and a dashed outline means the exact location is less certain. Scroll or use the buttons to zoom into clusters, and click a dot for its details.</p>
   <div class="facts" id="o-facts"></div>
  </header>
  <div class="controls">
@@ -242,7 +244,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
   <div class="facts" id="b-facts"></div>
  </header>
  <section class="card">
-  <h2>Where restrictions land relative to existing data centers</h2>
+  <h2>The movement started next door and is fanning out</h2>
   <p class="sub">Each shaded circle is the area within 25 miles of an operating data center. A <b>hub</b> is a group of operating data centers chained together so that every site is within 25 miles of at least one other site in the group. A <b>big hub</b> has 12 or more operating sites (<span id="b-nhubs"></span> qualify, shown in the chart).</p>
   <div class="player" style="border-top:0;margin-top:0"><button class="play" id="b-playA" aria-label="Play animation">&#9654;</button><input type="range" id="b-sliderA" min="0" value="0" aria-label="Month"><span class="when" id="b-whenA"></span></div>
   <p class="status" id="b-statusA"></p>
@@ -262,8 +264,8 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
   </div>
  </section>
  <section class="card">
-  <h2>Do proposals come before restrictions?</h2>
-  <p class="sub">Orange diamonds are proposed projects (any non-operating status), shown from the month FracTracker first logged them. When a restriction comes after a proposal within 25 miles, an orange line connects them to the closest such proposal.</p>
+  <h2>Proposals come first, then restrictions</h2>
+  <p class="sub">Orange diamonds are proposed data center projects, shown from the month FracTracker first logged them. Restrictions follow. When a restriction comes after a proposal within 25 miles, an orange line connects them.</p>
   <div class="splitB">
    <div class="explain" id="b-explain"></div>
    <div>
@@ -282,17 +284,18 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
   <div class="outrow" id="b-outrow"></div>
  </section>
  <section class="card">
-  <h2>By state: how closely do restrictions track data centers?</h2>
-  <p class="sub">Each dot is a state. Both charts share the same vertical axis (local restrictions passed). Axes are log-like so small states aren&rsquo;t squeezed by Virginia. The dashed line is the overall trend. The <b>match score</b> is a rank correlation: 1 would mean the state with more data centers (or proposals) always has more restrictions; 0 means no relationship.</p>
+  <h2>By state: proposals track restrictions more closely than existing hubs</h2>
+  <p class="sub">Each dot is a state. Both charts share the same vertical axis (local restrictions passed). Both axes use a log-like scale so small states aren&rsquo;t squeezed into a corner by Virginia. The dashed line shows the overall trend. The <b>match score</b> in each chart says how closely the states line up: 1 would mean the state with more data centers (or proposals) always has more restrictions, 0 would mean no relationship at all.</p>
   <div class="pair">
    <div style="position:relative" id="b-scw1"><div class="tip2" id="b-sctip1" hidden></div><svg class="sc" id="b-sc1" viewBox="0 0 440 380" role="img" aria-label="Scatter of operating data centers vs restrictions by state"></svg></div>
    <div style="position:relative" id="b-scw2"><div class="tip2" id="b-sctip2" hidden></div><svg class="sc" id="b-sc2" viewBox="0 0 440 380" role="img" aria-label="Scatter of proposed projects vs restrictions by state"></svg></div>
   </div>
  </section>
  <section class="card">
-  <h2>Holding the other constant, which one predicts restrictions?</h2>
+  <h2>Holding the other constant, only proposals predict restrictions</h2>
   <p class="sub" id="b-forestsub"></p>
-  <div class="tbl"><svg class="fp" id="b-forest" viewBox="0 0 870 300" role="img" aria-label="Forest plot of regression estimates" style="min-width:640px"></svg></div>
+  <div class="duo fpwrap"><div class="tbl"><svg class="fp" id="b-forest" viewBox="0 0 870 300" role="img" aria-label="Forest plot of regression estimates" style="min-width:640px"></svg></div>
+  <ul class="fpnotes" id="b-fpnotes"></ul></div>
   <div class="eqbox"><div class="eqhead">The main model</div>
    <div class="eq"><div>Restrictions<sub>s</sub> ~ NegativeBinomial(&mu;<sub>s</sub>, &alpha;)</div><div>log(&mu;<sub>s</sub>) = &beta;<sub>0</sub> + &beta;<sub>1</sub>&middot;log<sub>2</sub>(1 + Operating<sub>s</sub>) + &beta;<sub>2</sub>&middot;log<sub>2</sub>(1 + Proposed<sub>s</sub>)</div></div>
    <dl class="eqdefs" id="b-eqdefs"></dl></div>
@@ -586,7 +589,7 @@ const R=D.rest.filter(r=>r.d&&P(r));
 const nQ=n=>`${Math.round(n/30)}`;
 const q26=R.filter(r=>r.d>="2026-01-01"),far26=q26.filter(r=>r.band===3).length;
 const lastRest=d3.max(R,r=>r.d),lastPr=d3.max(D.pr,p=>p.d);
-document.getElementById("b-lede").textContent=`The fight over data centers started in the towns that already host them. In 2026 it spread: most new restrictions now come from places far from any operating data center, and many follow a proposal that landed nearby.`;
+document.getElementById("b-lede").textContent=`The fight over data centers started in the towns that already host them. In 2026 it broke out of those hubs: most new restrictions now come from places 50 or more miles from any operating data center, and they usually follow a proposal landing nearby.`;
 document.getElementById("b-nhubs").textContent=D.hubs.length;
 const mBoth=D.models.both,mOp=D.models.op,mPr=D.models.pr,mNo=D.models.both_noVATX;
 document.getElementById("b-facts").innerHTML=[[`${Math.round(s.med_pre25)} → ${Math.round(s.med_26)} mi`,"median distance from a restriction to the nearest operating data center, before 2025 vs. 2026"],[pct(s.pre),`of restrictions since mid-2024 came after a proposal was logged within 25 mi (random places: ${pct(s.nullpre)})`],[nQ(s.lag)+" months","median gap between the closest nearby proposal being logged and the restriction"],[`${s.rho_pr.toFixed(2)} vs ${s.rho_op.toFixed(2)}`,"how closely states’ restrictions match their proposals vs. their operating data centers (1 = perfect match)"]].map(([n,l])=>`<div class="fact"><b>${n}</b><span>${l}</span></div>`).join("");
@@ -643,13 +646,13 @@ function frameB(i,anim){const k=framesB[i],end=k+"-31",ps=PR.filter(p=>p.d<=end)
 const outl=R.filter(r=>r.dop>=100&&r.dpr>=50),byS=d3.rollups(outl,v=>v.length,r=>r.st).sort((a,b)=>b[1]-a[1]);
 const noOp=s.nonoperating_states.map(x=>STN[x]);
 const prNear=D.pr.filter(p=>{return true}).length;
-document.getElementById("b-explain").innerHTML=`<p>Local restrictions are mostly reactions to specific projects: a developer files for a rezoning or buys farmland, neighbors organize, and within months the town or county pauses or limits data centers.</p><ul>
-<li><b>Proposals often come first.</b> ${pct(s.pre)} of the ${s.nwin} restrictions since mid-2024 followed a project logged within 25 miles. Random places drawn to match the same town-or-county mix and dates would score ${pct(s.nullpre)}.</li>
-<li><b>The lag is short.</b> The median gap between the closest nearby proposal being logged and the restriction is about ${nQ(s.lag)} months.</li>
-<li><b>Proposals and existing data centers overlap.</b> States with more operating data centers also have more proposals, so existing hubs can <i>look</i> like they drive backlash.</li></ul>`;
+document.getElementById("b-explain").innerHTML=`<p>Local restrictions are mostly reactions to specific projects. A developer files for a rezoning or buys farmland, neighbors organize, and within months the town or county pauses or limits data centers. The project nearby, not the data centers already running in the region, is what tips a community into action.</p><ul>
+<li><b>Proposals come first.</b> ${pct(s.pre)} of the ${s.nwin} restrictions since mid-2024 followed a project logged within 25 miles, compared with ${pct(s.nullpre)} for random places matched to the same mix of towns and county centers and dates.</li>
+<li><b>The lag is short.</b> The typical gap between a nearby proposal being logged and a restriction passing is about ${nQ(s.lag)} months.</li>
+<li><b>Proposals cluster around hubs.</b> 61% of proposed sites are within 25 miles of an operating data center (median 17 miles), and states with more data centers get more proposals (r = 0.76). That overlap is why existing hubs <i>look</i> like they drive backlash.</li></ul>`;
 document.getElementById("b-outrow").innerHTML=`<p><b>Outliers.</b> ${s.outliers} restrictions are 100+ miles from any operating data center <i>and</i> 50+ miles from any proposal, outlined in black on the map. ${byS.slice(0,3).map(([st,n])=>`${STN[st]} has ${n}`).join("; ")}${byS.length>3?`; the rest are spread across ${byS.length-3} other states`:""}.</p>
-<p>With no project nearby, these look less like local reactions and more like contagion: towns acting preemptively as the wider backlash spreads through news, state politics and organizing networks. Some may also reflect proposals that were never made public.</p>
-<p class="caveat" style="grid-column:1/-1"><b>Caveat:</b> some outliers may reflect incomplete data rather than real distance. FracTracker&rsquo;s list is still being built: it shows no operating data centers in ${noOp.slice(0,-1).join(", ")} or ${noOp.slice(-1)}, so restrictions there look farther from data centers than they may be. Proposals logged late, mislocated or never logged would have the same effect.</p>`;
+<p>With no project nearby, these look less like local reactions and more like contagion: towns acting preemptively as the nationwide backlash against AI and its energy and water demands spreads through news, state politics and organizing networks. Some may also reflect proposals that were never made public.</p>
+<p class="caveat" style="grid-column:1/-1"><b>Caveat:</b> some outliers may reflect incomplete data rather than real distance. <a href="https://www.fractracker.org/data-centers/" target="_blank" rel="noopener">FracTracker Alliance</a>&rsquo;s list is still being built: it shows no operating data centers in ${noOp.slice(0,-1).join(", ")} or ${noOp.slice(-1)}, so restrictions there can look farther from data centers than they are. Proposals that were logged late, placed at the wrong location, or never logged would have the same effect.</p>`;
 /* scatter */
 function scatter(id,key,label,rho,p){const svg=d3.select("#"+id);svg.selectAll("*").remove();const W=440,H=380,m={t:16,r:14,b:44,l:46},st=D.states,xmax=d3.max(st,d=>d[key]),ymax=d3.max(st,d=>d.r);
  const x=d3.scaleSymlog().constant(1).domain([0,xmax]).range([m.l,W-m.r]),y=d3.scaleSymlog().constant(1).domain([0,ymax]).range([H-m.b,m.t]);
@@ -687,6 +690,8 @@ function forest(){const svg=d3.select("#b-forest");svg.selectAll("*").remove();c
   svg.append("rect").attr("x",x(r.c.e)-5).attr("y",yy-5).attr("width",10).attr("height",10).attr("fill",css(r.col));
   svg.append("text").attr("class","val").attr("x",W-m.r+16).attr("y",yy+4).attr("font-weight",r.main?600:400).text(`${pc(r.c.e)}  (${pc(r.c.lo)} to ${pc(r.c.hi)})  ${r.c.p<.001?"p<0.001":"p="+r.c.p.toFixed(r.c.p<.01?3:2)}`)})}
 const cb=mBoth.coef;
+const stm=Object.fromEntries(D.states.map(x=>[x.s,x]));
+document.getElementById("b-fpnotes").innerHTML=[`<b>Looked at alone,</b> both seem to matter, because states with many data centers also get many new proposals.`,`<b>Compared side by side,</b> only proposals still count. States with the same number of proposals have about the same number of restrictions, however many data centers they already have.`,`<b>Example:</b> Michigan and North Carolina each have ${stm.MI.pr} proposals and ${stm.MI.r} and ${stm.NC.r} restrictions, even though North Carolina has ${stm.NC.op} operating data centers to Michigan&rsquo;s ${stm.MI.op}.`,`<b>Why:</b> a moratorium can only stop what isn&rsquo;t built yet, so towns react to the next project.`,`<b>Hubs still matter indirectly:</b> they attract the proposals that spark the backlash.`].map(t=>`<li>${t}</li>`).join("");
 document.getElementById("b-forestsub").innerHTML=`We compared the ${mBoth.n} states to see what best predicts how many local restrictions a state has: how many data centers it already runs, or how many new ones are being proposed. Each square shows how much restrictions change when that number <b>doubles</b>; the line is the 95% range. A square right of the dotted line means more restrictions; one on the line means no clear effect. Alone, both look important because they move together (correlation of logged counts r = 0.76). Side by side, only proposals still count.`;
 document.getElementById("b-eqdefs").innerHTML=`<dt>&beta;<sub>0</sub> = ${cb[0].b.toFixed(2)}</dt><dd>Starting level: a state with no operating or proposed sites is expected to have about ${cb[0].e.toFixed(1)} restrictions.</dd>
 <dt>&beta;<sub>1</sub> = ${cb[1].b.toFixed(2)}</dt><dd>Operating data centers, proposals held fixed: ${pc(cb[1].e)} per doubling (range ${pc(cb[1].lo)} to ${pc(cb[1].hi)}; p = ${cb[1].p.toFixed(2)}).</dd>
