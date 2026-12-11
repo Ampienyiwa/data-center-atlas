@@ -122,12 +122,25 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
 @media(max-width:900px){.outrow{grid-template-columns:minmax(0,1fr)}.eqdefs{grid-template-columns:minmax(0,1fr)}}
 .hb{cursor:pointer}.hb text.nm{fill:var(--ink);font:12px var(--f)}.hb:hover rect.bg,.hb.on rect.bg{fill:var(--bg)}
 .method p{font-size:13px;color:var(--muted);margin:0 0 8px;max-width:95ch}
+
+.tabs a.how{border-color:color-mix(in srgb,var(--navfg) 35%,transparent);font-weight:500}
+.pagenav{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0 6px}
+.pagenav .pn-prev{font-size:13px;color:var(--muted);text-decoration:none;padding:6px 0}.pagenav .pn-prev:hover{color:var(--ink);text-decoration:underline}
+.pagenav .pn-next{display:grid;gap:3px;min-width:min(100%,380px);max-width:460px;margin-left:auto;padding:16px 20px;border-radius:12px;background:var(--ink);color:var(--surface);text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.12);transition:transform .15s ease}
+.pagenav .pn-next:hover{transform:translateY(-2px)}.pagenav .pn-next:focus-visible,.pagenav .pn-prev:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.pn-eye{font:600 11px var(--m);text-transform:uppercase;letter-spacing:.08em;opacity:.75}.pn-title{font:800 22px/1.15 var(--f);letter-spacing:-.01em}.pn-sub{font-size:13px;opacity:.85;line-height:1.4}
+@media(max-width:640px){.pagenav{flex-direction:column-reverse;align-items:stretch}.pagenav .pn-next{margin-left:0;max-width:none}.pagenav .pn-prev{align-self:flex-start}}
+.chhead{margin:0 0 2px;font:800 22px/1.2 var(--f);letter-spacing:-.01em;text-wrap:balance}.chsub{margin:0 0 10px;font-size:14px;color:var(--muted);max-width:80ch}
+.how h2{font-size:21px;margin:0 0 8px}.how p,.how li{font-size:14.5px;line-height:1.6;max-width:84ch}.how ol,.how ul{margin:6px 0;padding-left:22px;display:grid;gap:6px}
+.how code{font:12.5px var(--m);background:var(--bg);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+.how table{font-size:13.5px}.how .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.how .two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav class="sitenav"><div class="in">
  <a class="brand" href="#operating">U.S. Data Center Atlas</a>
- <div class="tabs"><a href="#operating" data-view="operating">Operating data centers</a><a href="#restrictions" data-view="restrictions">Local restrictions</a><a href="#backlash" data-view="backlash">Backlash next door</a><button type="button" class="themebtn" id="themebtn" aria-label="Switch to dark mode" title="Switch light or dark mode">&#9680;</button></div>
+ <div class="tabs"><a href="#operating" data-view="operating">Operating data centers</a><a href="#restrictions" data-view="restrictions">Local restrictions</a><a href="#backlash" data-view="backlash">Backlash next door</a><a href="#howto" data-view="howto" class="how">How Claude built this site</a><button type="button" class="themebtn" id="themebtn" aria-label="Switch to dark mode" title="Switch light or dark mode">&#9680;</button></div>
 </div></nav>
 
 <!-- ======== PAGE 1 ======== -->
@@ -164,6 +177,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
   <p class="tblnote" id="o-tblnote"></p>
   <p class="srcline">Source: <a href="https://www.fractracker.org/data-centers/" target="_blank" rel="noopener">FracTracker Alliance</a></p>
  </section>
+ <div class="pagenav"><span></span><a class="pn-next" href="#restrictions"><span class="pn-eye">Next page</span><span class="pn-title">Local restrictions <span aria-hidden="true">&rarr;</span></span><span class="pn-sub">Where counties and towns have passed moratoria, bans and zoning rules.</span></a></div>
  <footer id="o-foot"></footer>
 </div></section>
 
@@ -198,7 +212,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
   </div>
   <aside class="panel fit" id="m-panel" aria-live="polite"></aside>
  </div>
- <section class="ledger"><h2>Local actions passed per year</h2>
+ <section class="ledger"><h2>Local actions passed per year</h2><p class="chhead">Local data center moratoria took off in 2026</p><p class="chsub">Local policies passed or enacted per year, by type. Totals stayed in single digits until 2024, then rose sharply.</p>
   <svg class="chart" id="trend" viewBox="0 0 900 300" role="img" style="min-width:560px"></svg>
   <div class="legend" id="trend-legend"></div><p class="sub2" id="trend-sub"></p>
  </section>
@@ -215,6 +229,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
    <th data-num data-tip="Bar length shows the state&rsquo;s number of policies; colors show the split between moratoria, bans and zoning rules. Sorting uses the share that are moratoria.">Mix</th></tr></thead><tbody></tbody></table></div>
   <p class="srcline">Source: <a href="https://www.datacenterpolicy.com/" target="_blank" rel="noopener">The Data Center Policy Database</a> (Bridges et al., 2026)</p>
  </section>
+ <div class="pagenav"><a class="pn-prev" href="#operating">&larr; Operating data centers</a><a class="pn-next" href="#backlash"><span class="pn-eye">Next page</span><span class="pn-title">Backlash next door <span aria-hidden="true">&rarr;</span></span><span class="pn-sub">Do restrictions follow proposals? Distance, timing and state-level analysis.</span></a></div>
  <footer id="m-foot"></footer>
 </div></section>
 
@@ -284,9 +299,62 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
  </section>
  <section class="card"><h2>What this shows</h2><ul class="take" id="b-take"></ul></section>
  <section class="card method"><h2>How this was measured</h2><div id="b-method"></div></section>
+ <div class="pagenav"><a class="pn-prev" href="#restrictions">&larr; Local restrictions</a><a class="pn-next" href="#howto"><span class="pn-eye">Last page</span><span class="pn-title">How Claude built this site <span aria-hidden="true">&rarr;</span></span><span class="pn-sub">Sources, steps, choices and caveats behind this rebuild.</span></a></div>
  <footer id="b-foot"></footer>
 </div></section>
 
+
+<!-- ======== PAGE 4 ======== -->
+<section class="view how" id="view-howto" hidden><div class="wrap">
+ <header>
+  <div class="eyebrow">Method &middot; a student rebuild</div>
+  <h1>How Claude built this site</h1>
+  <p class="lede">This atlas is a from-scratch rebuild of a three-page data center atlas, made by working with Claude. The page text, numbers and charts are computed from two open datasets rather than copied. This page explains what went in, what was done to it, and where the weak spots are.</p>
+ </header>
+
+ <section class="card"><h2>1. The two datasets</h2>
+  <div class="two">
+   <div><p><b>Facilities.</b> The FracTracker Alliance <i>Data Centers Identified by FracTracker Alliance</i> sheet: 1,733 rows with status, coordinates, a location-confidence rating, operator, size class, megawatts and community-pushback fields.</p>
+   <ul><li><b>536</b> rows with status <i>Operating</i> feed page 1.</li><li><b>1,197</b> proposed, approved, suspended, expanding, cancelled or pre-proposal rows are the &ldquo;pipeline&rdquo; used on page 3.</li></ul></div>
+   <div><p><b>Local policies.</b> The Data Center Policy Database (Bridges et al., 2026), exported as a CSV.</p>
+   <ul><li><b>469</b> local policies with status Passed or Signed/Enacted feed pages 2 and 3.</li><li>Each is matched to a county FIPS code, so it can be shaded on the map. These cover <b>341</b> counties.</li></ul></div>
+  </div>
+ </section>
+
+ <section class="card"><h2>2. Steps</h2>
+  <ol>
+   <li><b>Clean.</b> <code>scripts/prep.py</code> trims state codes, normalises labels such as &ldquo;Mega Campus&rdquo;, turns megawatt text into numbers, and writes <code>facilities.json</code> and <code>policies.json</code>. Policies are typed Ban, Moratorium or Zoning &amp; siting rules from their names, and four city-counties (Baltimore City, Athens-Clarke, Augusta-Richmond, New Orleans) and a few misspellings were fixed by hand.</li>
+   <li><b>Draw the maps.</b> The browser loads D3 and topojson, reads the JSON files next to the page and draws pre-projected Albers county and state outlines. Facility dots use an Albers USA projection.</li>
+   <li><b>Measure backlash.</b> <code>scripts/analyze.py</code> groups operating sites into hubs (sites within 25 miles of each other chain together), finds the distance from each restriction to the nearest operating site and nearest proposal, and writes <code>backlash2.json</code>.</li>
+   <li><b>Compare with chance.</b> Each restriction date is paired with random places, 300 draws, to see how often a restriction following a nearby proposal would happen anyway.</li>
+   <li><b>State-level model.</b> A negative binomial regression of each state&rsquo;s restriction count on its operating and proposed data centers (log scale), plus Spearman correlations.</li>
+   <li><b>Assemble the page.</b> One <code>index.html</code>, with sortable tables, filters, timeline players and a light/dark switch. Every sentence with a number is generated from the data when the page loads.</li>
+  </ol>
+ </section>
+
+ <section class="card"><h2>3. Headline results</h2>
+  <ul>
+   <li>Median distance from a new restriction to the nearest operating data center grew from about <b>24 miles before 2025</b> to <b>52 miles in 2026</b>.</li>
+   <li>About <b>60%</b> of restrictions had a proposal logged within 25 miles on or before their date (n = 414), with a median lag near five months.</li>
+   <li>State restriction counts track proposed projects more closely (Spearman 0.67) than operating ones (0.54). With both in one model, proposed projects stay significant (about +63% per doubling) and operating ones do not.</li>
+  </ul>
+ </section>
+
+ <section class="card"><h2>4. Choices and caveats</h2>
+  <ul>
+   <li><b>Town list.</b> The town-level baseline uses a public list of 3,407 U.S. places with 15,000+ residents, because the larger GeoNames download was blocked in the build environment. The baseline is matched by kind: town actions get random towns, county actions get random county centroids. With a towns-only baseline the &ldquo;followed a proposal&rdquo; share would look no better than chance (64%), so that share is only meaningful against the matched baseline.</li>
+   <li><b>Approximate places.</b> County-level actions are placed at the county centroid, not an address.</li>
+   <li><b>Gaps in the source.</b> About half of facilities have size &ldquo;Unknown&rdquo;, so megawatt totals are minimums. 14 states have no operating site in the sheet. Both are source limits, not rendering bugs.</li>
+   <li><b>Not copied.</b> Charts are drawn natively in D3 instead of embedding Datawrapper or Flourish, and the email-alert boxes of the original are left out.</li>
+  </ul>
+ </section>
+
+ <section class="card"><h2>5. Rebuild it yourself</h2>
+  <p>Put the two CSVs next to the scripts, run <code>prep.py</code>, then <code>cent.mjs</code> and <code>analyze.py</code>. Serve the folder with any static host (for example <code>python3 -m http.server</code>) and open <code>index.html</code>. Source files are in the project&rsquo;s GitHub repository.</p>
+ </section>
+ <div class="pagenav"><a class="pn-prev" href="#backlash">&larr; Backlash next door</a><a class="pn-next" href="#operating"><span class="pn-eye">Back to start</span><span class="pn-title">Operating data centers <span aria-hidden="true">&rarr;</span></span><span class="pn-sub">Return to the map of operating facilities.</span></a></div>
+
+</div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson-client/3.1.0/topojson-client.min.js"></script>
 <script>
@@ -643,7 +711,7 @@ rerender.push(all);
 })();
 
 /* ---- routing + theme ---- */
-const views=["operating","restrictions","backlash"];
+const views=["operating","restrictions","backlash","howto"];
 function route(){const h=(location.hash||"#operating").slice(1),v=views.includes(h)?h:"operating";
  views.forEach(x=>{document.getElementById("view-"+x).hidden=x!==v});document.querySelectorAll(".tabs a").forEach(a=>a.toggleAttribute("aria-current",a.dataset.view===v)&&a.setAttribute("aria-current","page"));
  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.view!==v)a.removeAttribute("aria-current")});scrollTo(0,0)}
