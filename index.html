@@ -217,8 +217,8 @@ footer{font-size:12.5px;color:var(--muted);border-top:4px solid var(--ink);paddi
   <div class="legend" id="trend-legend"></div><p class="sub2" id="trend-sub"></p>
  </section>
  <section class="ledger"><h2>Local actions by state and type</h2>
-  <div class="tbl"><svg id="treemap" viewBox="0 0 900 520" role="img" aria-label="Treemap of local actions by state and type" style="min-width:600px"></svg></div>
-  <p class="sub2">Area is the number of passed or enacted local policies. Blue is moratoria, amber zoning and siting rules, red bans. Hover a block for counts. This chart ignores the map filters.</p>
+  <div class="flourish-embed flourish-hierarchy" data-src="visualisation/31226306"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31226306/thumbnail" width="100%" alt="hierarchy visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31226306"><a href="https://public.flourish.studio/visualisation/31226306/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31226306/visualisation.json?ref=embed-script</a></div>
+  <p class="sub2">Interactive treemap made with Flourish. <a href="https://public.flourish.studio/visualisation/31226306/" target="_blank" rel="noopener">Open it in Flourish</a> to hover for counts. It shows all states and policy types; the map filters above don&rsquo;t change it.</p>
  </section>
  <section class="ledger"><h2>By state</h2>
   <div class="tbl"><table id="m-ledger"><thead><tr><th>State</th><th class="n">Counties</th>
@@ -561,7 +561,7 @@ function render(){stSel.hidden=!state.st;if(state.st)stSel.innerHTML=`State: <b>
  const k=state.tlk;if(k)document.getElementById("m-status").innerHTML=`<b>${list.length}</b> local actions in <b>${M.size}</b> counties`+(k!=="all"&&k!=="pre"?` &middot; <b>${list.filter(p=>p.date&&p.date.slice(0,7)===k).length}</b> passed this month`:"");
  const all=pols.filter(p=>(!state.until||(p.date&&p.date<=state.until))&&(!state.activeOnly||!isExp(p))&&(!state.st||p.state===state.st));
  ["mor:Moratorium","ban:Ban","zone:Zoning & siting rules"].forEach(s=>{const[a,t]=s.split(":");document.getElementById("m-c-"+a).textContent=all.filter(p=>p.type===t).length});
- renderTrend();renderTreemap()}
+ renderTrend()}
 const tip=document.getElementById("m-tip"),box=document.getElementById("m-mapbox");
 cp.on("mousemove",(e,d)=>{if(!M.has(d.id)){tip.hidden=true;return}const l=M.get(d.id),r=box.getBoundingClientRect();tip.innerHTML=`<b>${esc(cname[d.id])}, ${esc(sNames[d.id.slice(0,2)])}</b><br>${l.length} polic${l.length>1?"ies":"y"} &middot; ${esc([...new Set(l.map(p=>p.type))].join(", "))}`;tip.hidden=false;let x=e.clientX-r.left+12;if(x>r.width-250)x-=260;tip.style.left=x+"px";tip.style.top=(e.clientY-r.top+12)+"px"})
  .on("mouseleave",()=>tip.hidden=true).on("click",(e,d)=>{if(!M.has(d.id))return;state.sel=state.sel===d.id?null:d.id;render()});
